@@ -1,124 +1,181 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import StatusBar from "../components/StatusBar.jsx";
-import { slides } from "../utils/slides.js";
 
-/* ------------------------- ONBOARDING SCREEN ------------------------- */
-const OnboardingScreen = () => {
+import slide1 from "../assets/onboarding1.webp";
+import slide2 from "../assets/onboarding2.webp";
+import slide3 from "../assets/onboarding3.webp";
+
+const slides = [
+  {
+    id: 1,
+    title: "Don't understand or can't explain?",
+    subtitle: "The Morago app will help, just choose your translator.",
+    image: slide1,
+  },
+  {
+    id: 2,
+    title: "From hospital to realtor",
+    subtitle: "Choose from various topics — from judging to a hospital.",
+    image: slide2,
+  },
+  {
+    id: 3,
+    title: "First call on us",
+    subtitle: "Call and pay only for the minutes you actually used.",
+    image: slide3,
+  },
+];
+
+export default function Onboarding() {
+  const [index, setIndex] = useState(0);
   const navigate = useNavigate();
+  const current = slides[index];
 
-  const [touchStartX, setTouchStartX] = useState(null);
-  const [onbIndex, setOnbIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setOnbIndex((prev) => (prev + 1) % slides.length);
-    }, 4000);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  const s = slides[onbIndex];
-
-  const handleTouchStart = (e) => setTouchStartX(e.touches[0].clientX);
-
-  const handleTouchEnd = (e) => {
-    if (touchStartX == null) return;
-    const diff = e.changedTouches[0].clientX - touchStartX;
-
-    if (Math.abs(diff) > 50) {
-      if (diff < 0) {
-        setOnbIndex((prev) => (prev + 1) % slides.length);
-      } else {
-        setOnbIndex((prev) => (prev - 1 + slides.length) % slides.length);
-      }
-    }
-
-    setTouchStartX(null);
-  };
+  const next = () => setIndex((i) => (i + 1) % slides.length);
+  const prev = () => setIndex((i) => (i - 1 + slides.length) % slides.length);
 
   return (
     <div
       className="screen onboarding-screen"
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
+      style={{ backgroundImage: `url(${current.image})` }}
     >
-      {/* Background */}
-      <div
-        className="onboarding-bg"
-        style={{
-          backgroundImage: `url(${s.hero})`,
-          backgroundPosition: "center top",
-        }}
-      />
+      <div className="onboarding-overlay" />
 
-      {/* Gradient */}
-      <div className="onb-gradient" />
+      {/* TOP */}
+      <div className="onboarding-top">
+        <div className="status-row">
+          <div className="status-time">9:41</div>
 
-      {/* Content */}
-      <div className="onboarding-foreground">
-        <StatusBar />
+          <div className="status-right">
+            {/* Signal */}
+            <svg className="status-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 18h2v3H3v-3zm4-4h2v7H7v-7zm4-4h2v11h-2V10zm4-4h2v15h-2V6zm4-4h2v19h-2V2z"
+                fill="currentColor"
+              />
+            </svg>
 
-        <button className="onb-skip">Skip</button>
+            {/* WiFi */}
+            <svg className="status-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 18.5a1.5 1.5 0 1 0 0.001 3.001A1.5 1.5 0 0 0 12 18.5z"
+                fill="currentColor"
+              />
+              <path
+                d="M4.5 11.5a12 12 0 0 1 15 0l-1.6 1.8a9.5 9.5 0 0 0-11.8 0L4.5 11.5z"
+                fill="currentColor"
+                opacity="0.9"
+              />
+              <path
+                d="M7.7 15a7.8 7.8 0 0 1 8.6 0l-1.6 1.8a5.3 5.3 0 0 0-5.4 0L7.7 15z"
+                fill="currentColor"
+              />
+            </svg>
 
-        <div className="onb-bottom">
-          <h1 className="onb-title">{s.title}</h1>
-          <p className="onb-subtitle">{s.subtitle}</p>
+            {/* Battery */}
+            <svg
+              className="status-svg battery"
+              viewBox="0 0 28 14"
+              aria-hidden="true"
+            >
+              <rect
+                x="1"
+                y="2"
+                width="22"
+                height="10"
+                rx="2"
+                ry="2"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+              />
+              <rect
+                x="3.2"
+                y="4.2"
+                width="14"
+                height="5.6"
+                rx="1.2"
+                fill="currentColor"
+              />
+              <rect
+                x="24"
+                y="5"
+                width="3"
+                height="4"
+                rx="1"
+                fill="currentColor"
+              />
+            </svg>
+          </div>
+        </div>
 
-          <div className="onb-dots-row">
-            {Array.from({ length: slides.length }).map((_, i) => (
-              <span
+        <button
+          type="button"
+          className="onboarding-skip"
+          onClick={() => navigate("/login")}
+        >
+          Skip
+        </button>
+      </div>
+
+      {/* BOTTOM */}
+      <div className="onboarding-bottom">
+        <div className="onboarding-text">
+          <h1 className="onboarding-title">{current.title}</h1>
+          <p className="onboarding-subtitle">{current.subtitle}</p>
+
+          {/* Reference-like page indicator */}
+          <div className="ref-dots">
+            {slides.map((_, i) => (
+              <button
                 key={i}
-                className={`onb-dot ${i === onbIndex ? "onb-dot-active" : ""}`}
+                type="button"
+                className={`ref-dot ${i === index ? "active" : ""}`}
+                onClick={() => setIndex(i)}
+                aria-label={`Go to slide ${i + 1}`}
               />
             ))}
           </div>
+        </div>
 
-          <div className="onb-buttons">
-            <button
-              className="btn btn-primary"
-              onClick={() => navigate("/login")}
-            >
-              Log in
-            </button>
-            <button
-              className="btn btn-secondary"
-              onClick={() => navigate("/sign-up")}
-            >
-              Sign up
-            </button>
-          </div>
-
+        <div className="onboarding-buttons">
           <button
             type="button"
-            className="onb-translator-link"
-            onClick={() => navigate("/sign-up/translator")}
+            className="primary-btn wide"
+            onClick={() => navigate("/login")}
+          >
+            Log in
+          </button>
+          <button
+            type="button"
+            className="secondary-btn wide"
+            onClick={() => navigate("/register")}
+          >
+            Sign up
+          </button>
+          <button
+            type="button"
+            className="link-muted translator-link"
+            onClick={() => navigate("/register?role=translator")}
           >
             I am a translator
           </button>
         </div>
-
-        {/* Side colored shapes (exactly 2 per slide) */}
-        {s.shapes.map((shape, i) => (
-          <div
-            key={i}
-            className={`onb-shape ${
-              shape.side === "left" ? "onb-shape-left" : "onb-shape-right"
-            }`}
-            style={{
-              backgroundColor: shape.color,
-              width: shape.size,
-              height: shape.size,
-              top: shape.top,
-              ...(shape.side === "left"
-                ? { left: shape.offset }
-                : { right: shape.offset }),
-            }}
-          />
-        ))}
       </div>
+
+      {/* Tap zones for slide navigation */}
+      <button
+        className="onboarding-hitarea left"
+        type="button"
+        onClick={prev}
+        aria-label="Previous"
+      />
+      <button
+        className="onboarding-hitarea right"
+        type="button"
+        onClick={next}
+        aria-label="Next"
+      />
     </div>
   );
-};
-
-export default OnboardingScreen;
+}

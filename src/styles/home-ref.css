@@ -1,0 +1,356 @@
+.home-ref{
+  height:100%;
+  width:100%;
+  position:relative;
+  background:#f4f5f7;
+  /* header + bottom tabs stay in place; content scrolls */
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+/* Header teal like reference */
+.home-ref-header{
+  background:linear-gradient(180deg,#0b5f60 0%, #0b6f6b 100%);
+  padding:0 18px 14px;
+}
+
+.home-ref-toprow{
+  margin-top:4px;
+  height:34px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+.home-ref-brand{
+  color:#fff;
+  font-size:16px;
+  font-weight:700;
+  letter-spacing:.2px;
+}
+
+.home-ref-bell{
+  position:absolute;
+  right:0;
+  width:38px;
+  height:38px;
+  border-radius:999px;
+  border:none;
+  background:rgba(255,255,255,.16);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+}
+
+.home-ref-dot{
+  position:absolute;
+  top:10px;
+  right:10px;
+  width:8px;
+  height:8px;
+  border-radius:999px;
+  background:#ff4d4f;
+}
+
+/* Balance card */
+.home-ref-balanceCard{
+  margin-top:14px;
+  background:#fff;
+  border-radius:18px;
+  padding:12px 12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow:0 10px 30px rgba(0,0,0,.06);
+}
+
+.home-ref-balanceLabel{
+  font-size:12px;
+  color:#8b9494;
+  margin-bottom:6px;
+}
+
+.home-ref-balanceLine{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.home-ref-coin{
+  width:24px;
+  height:24px;
+  border-radius:999px;
+  background:#fff1c2;
+  display:grid;
+  place-items:center;
+  color:#b58500;
+  font-weight:800;
+  font-size:12px;
+}
+
+.home-ref-amount{
+  font-size:22px;
+  font-weight:700;
+  color:#101414;
+  line-height:1;
+}
+
+.home-ref-min{
+  font-size:12px;
+  color:#9aa3a3;
+}
+
+.home-ref-topup{
+  border:none;
+  background:transparent;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  cursor:pointer;
+}
+
+.home-ref-topupTextI{ color:#6b7373; font-size:14px; }
+
+.home-ref-plus{
+  width:28px;
+  height:28px;
+  border-radius:10px;
+  background:#f1f3f3;
+  display:grid;
+  place-items:center;
+  font-weight:800;
+  color:#3a4242;
+}
+
+/* CTA */
+.home-ref-cta{
+  margin-top:12px;
+  width:100%;
+  border:none;
+  border-radius:14px;
+  padding:14px 12px;
+  background:#ffd84d;
+  color:#0b5f60;
+  font-weight:800;
+  cursor:pointer;
+}
+
+/* Content */
+.home-ref-content{
+  flex:1;
+  overflow:auto;
+  padding:16px 18px 120px; /* space for tabs */
+}
+
+.home-ref-sectionTitle--spaced{
+  margin-top:18px;
+}
+
+/* Recent calls */
+.home-ref-calls{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.home-ref-callRow{
+  width:100%;
+  border:none;
+  background:#fff;
+  border-radius:18px;
+  padding:12px;
+  box-shadow:0 10px 30px rgba(0,0,0,.05);
+  display:flex;
+  align-items:center;
+  gap:12px;
+  cursor:pointer;
+  text-align:left;
+}
+
+.home-ref-avatar{
+  width:42px;
+  height:42px;
+  border-radius:14px;
+  object-fit:cover;
+}
+
+.home-ref-callMid{
+  flex:1;
+  min-width:0;
+}
+
+.home-ref-callName{
+  font-size:13px;
+  font-weight:700;
+  color:#101414;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.home-ref-callStars{
+  margin-top:4px;
+  font-size:12px;
+  letter-spacing:1px;
+  color:#f1b400;
+}
+
+.home-ref-callTime{
+  font-size:12px;
+  font-weight:700;
+  color:#9aa3a3;
+}
+
+.home-ref-empty{
+  padding:12px;
+  background:#fff;
+  border-radius:18px;
+  color:#9aa3a3;
+  font-size:13px;
+}
+
+.home-ref-sectionTitle{
+  font-size:14px;
+  font-weight:700;
+  color:#101414;
+  margin-bottom:12px;
+}
+
+.home-ref-sectionTitle--spaced{
+  margin-top:18px;
+}
+
+.home-ref-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.home-ref-tile{
+  border:none;
+  background:#fff;
+  border-radius:18px;
+  padding:14px 10px;
+  box-shadow:0 10px 30px rgba(0,0,0,.05);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  cursor:pointer;
+}
+
+.home-ref-iconCircle{
+  width:44px;
+  height:44px;
+  border-radius:999px;
+  background:#fff1c2;
+  display:grid;
+  place-items:center;
+  margin-bottom:8px;
+}
+
+.home-ref-icon{
+  width:22px;
+  height:22px;
+  object-fit:contain;
+}
+
+.home-ref-tileLabel{
+  font-size:12px;
+  color:#2f3838;
+}
+
+/* Recent calls */
+.home-ref-calls{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-bottom:6px;
+}
+
+.home-ref-callRow{
+  width:100%;
+  border:none;
+  background:#fff;
+  border-radius:18px;
+  padding:12px;
+  box-shadow:0 10px 30px rgba(0,0,0,.05);
+  display:flex;
+  align-items:center;
+  gap:12px;
+  cursor:pointer;
+  text-align:left;
+}
+
+.home-ref-avatar{
+  width:42px;
+  height:42px;
+  border-radius:14px;
+  object-fit:cover;
+}
+
+.home-ref-callMid{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+.home-ref-callName{
+  font-size:13px;
+  font-weight:700;
+  color:#101414;
+}
+
+.home-ref-callStars{
+  font-size:12px;
+  letter-spacing:1px;
+  color:#f3b800;
+}
+
+.home-ref-callTime{
+  font-size:12px;
+  font-weight:700;
+  color:#9aa3a3;
+}
+
+.home-ref-empty{
+  background:#fff;
+  border-radius:18px;
+  padding:14px 12px;
+  box-shadow:0 10px 30px rgba(0,0,0,.05);
+  color:#6b7373;
+  font-size:13px;
+}
+
+.onboarding-screen{
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: inherit;
+}
+
+/* Hide scrollbar but keep scrolling (Home) */
+.home-ref-content {
+  overflow-y: auto;
+  -ms-overflow-style: none;   /* IE/Edge */
+  scrollbar-width: none;      /* Firefox */
+}
+
+.home-ref-content::-webkit-scrollbar {
+  display: none;              /* Chrome/Safari */
+}
+
+.home-ref {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.home-ref::-webkit-scrollbar {
+  display: none;
+}
+
+

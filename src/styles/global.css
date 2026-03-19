@@ -1,0 +1,836 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #f4f5f7;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+}
+
+/* =========================
+   PHONE FRAME / LAYOUT
+========================= */
+
+/* IMPORTANT: keep screen generic, do NOT force backgrounds/radius globally */
+.screen {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  flex: 1;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Content wrapper used in app pages */
+.app-main {
+  flex: 1;
+  padding: 16px 20px 92px; /* bottom padding for bottom nav */
+  background-color: #f4f5f7;
+}
+
+/* Small helper used in Home header */
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.primary-btn,
+.secondary-btn {
+  width: 100%;
+  padding: 18px 22px;
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.primary-btn {
+  background-color: #035c5b;
+  color: #ffffff;
+  border: none;
+}
+
+.secondary-btn {
+  background-color: #ffffff;
+  color: #111827;
+  border: 1px solid #e5e7eb;
+  box-shadow: none;
+}
+
+.primary-btn:focus,
+.secondary-btn:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.primary-btn.wide,
+.secondary-btn.wide {
+  width: 100%;
+}
+
+.link-muted {
+  font-size: 12px;
+  color: #9ca3af;
+  background: none;
+  border: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.link-muted.center {
+  display: block;
+  text-align: center;
+}
+
+/* =========================
+   INPUTS / AUTH
+========================= */
+
+.auth-main {
+  padding: 32px 24px 32px;
+}
+
+.login-main {
+  background-color: #ffffff;
+}
+
+.page-title {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.page-subtitle {
+  margin: 0 0 20px;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+/* Toggle matches reference (pill with inner selected tab) */
+.toggle-row {
+  display: flex;
+  gap: 0;
+  padding: 4px;
+  border-radius: 999px;
+  background: #f3f4f6;
+  margin-bottom: 20px;
+}
+
+.toggle-btn {
+  flex: 1;
+  padding: 10px 10px;
+  border-radius: 999px;
+  border: none;
+  font-size: 13px;
+  background: transparent;
+  color: #6b7280;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.toggle-btn.active {
+  background-color: #f59e0b;
+  color: #111827;
+}
+
+.toggle-btn:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.field-label {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.text-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  font-size: 14px;
+}
+
+.text-input:focus {
+  outline: none;
+  border-color: #0f766e;
+  box-shadow: 0 0 0 1px #0f766e22;
+}
+
+.text-input-error {
+  border-color: #dc2626;
+}
+
+.error-text {
+  font-size: 12px;
+  color: #dc2626;
+}
+
+/* =========================
+   ONBOARDING (scoped)
+========================= */
+
+.onboarding-screen {
+  position: relative;
+  background-color: #000;
+  color: #fff;
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.onboarding-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.08));
+}
+
+/* Top area exactly like reference */
+.onboarding-top {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.status-time {
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.status-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+}
+
+.status-svg {
+  width: 16px;
+  height: 16px;
+  opacity: 0.95;
+}
+
+.status-svg.battery {
+  width: 24px;
+  height: 14px;
+}
+
+.onboarding-skip {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  padding: 0;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.onboarding-skip:focus {
+  outline: none;
+}
+
+/* Bottom */
+.onboarding-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 32px;
+  z-index: 2;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.onboarding-text {
+  max-width: 320px;
+  text-align: center;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.onboarding-title {
+  margin: 0 0 10px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.onboarding-subtitle {
+  margin: 0;
+  font-size: 12px;
+  color: rgba(255,255,255,0.80);
+  line-height: 1.5;
+}
+
+/* Reference dots (pill + dots) */
+.ref-dots {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.ref-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.ref-dot.active {
+  width: 18px;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.ref-dot {
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background-clip: padding-box;
+}
+
+.ref-dot:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Buttons on onboarding are slightly narrower like reference */
+.onboarding-buttons {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.onboarding-buttons .primary-btn,
+.onboarding-buttons .secondary-btn {
+  width: 82%;
+  max-width: 320px;
+  padding: 16px 20px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.translator-link {
+  margin-top: 4px;
+  text-align: center;
+}
+
+/* Tap areas for slide navigation */
+.onboarding-hitarea {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 30%;
+  border: none;
+  background: transparent;
+  z-index: 1;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.onboarding-hitarea.left { left: 0; }
+.onboarding-hitarea.right { right: 0; }
+
+.onboarding-hitarea:focus {
+  outline: none;
+}
+
+/* =========================
+   REGISTER
+========================= */
+
+.register-screen {
+  background-color: #000;
+  color: #fff;
+}
+
+.register-header {
+  position: relative;
+  height: 260px;
+  background-size: cover;
+  background-position: center;
+}
+
+.register-header-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.9));
+}
+
+.register-header-content {
+  position: relative;
+  height: 100%;
+  padding: 48px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.register-main {
+  flex: 1;
+  padding: 20px 24px 32px;
+  background-color: #ffffff;
+  color: #111827;
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+  margin-top: -24px;
+}
+
+/* =========================
+   APP HEADER & NAV
+========================= */
+
+.app-header {
+  width: 100%;
+  background-color: #035c5b;
+  padding: 14px 20px;
+  color: #ffffff;
+}
+
+.app-header-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.bottom-nav {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 10px;
+  width: calc(100% - 24px);
+  max-width: 390px;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 20px;
+  background-color: #ffffff;
+  border-radius: 999px;
+  box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.10);
+}
+
+.nav-item {
+  font-size: 12px;
+  text-decoration: none;
+  color: #6b7280;
+}
+
+.nav-item.active {
+  color: #035c5b;
+  font-weight: 600;
+}
+
+/* =========================
+   HOME
+========================= */
+
+.home-header-card {
+  margin-top: 10px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background-color: #035c5b;
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.home-balance-label {
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+.home-balance-value {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.home-balance-topup {
+  border: none;
+  border-radius: 999px;
+  padding: 8px 12px;
+  background-color: #ffffff;
+  color: #035c5b;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.home-main-button {
+  margin-top: 12px;
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 16px;
+  background-color: #facc15;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.home-section {
+  margin-top: 20px;
+}
+
+.home-section-title {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* tiles */
+.topic-tile {
+  border: none;
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  cursor: pointer;
+}
+
+.topic-icon-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background-color: #fde68a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.topic-icon-img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.topic-name {
+  text-align: center;
+  font-weight: 500;
+}
+
+.calls-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.translator-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+}
+
+.caller-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  object-fit: cover;
+}
+
+.translator-info {
+  flex: 1;
+}
+
+.translator-name-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.translator-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.translator-rating {
+  font-size: 12px;
+  color: #f59e0b;
+  font-weight: 700;
+}
+
+.translator-tags {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.muted {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.chevron {
+  color: #9ca3af;
+}
+
+.free-call-card-shadow {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+}
+
+.free-call-card {
+  width: 100%;
+  max-width: 320px;
+  padding: 18px 16px 16px;
+  border-radius: 18px;
+  background-color: #ffffff;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.16);
+  text-align: center;
+}
+
+.free-call-title {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.free-call-text {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+/* =========================
+   INPUT ICONS (if used)
+========================= */
+
+.input-with-icon {
+  display: flex;
+  align-items: center;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  padding: 6px 10px;
+  background-color: #ffffff;
+}
+
+.input-icon-box {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 8px;
+  color: #9ca3af;
+}
+
+.input-icon-svg {
+  width: 16px;
+  height: 16px;
+}
+
+.text-input-inner {
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0;
+  outline: none;
+}
+
+.text-input-inner:focus {
+  outline: none;
+  border: none;
+  box-shadow: none;
+}
+
+/* =========================
+   CUSTOM NUMERIC KEYPAD (if used)
+========================= */
+.num-keypad {
+  position: absolute;         /* ✅ inside phone */
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  width: 100%;
+  background-color: #f3f4f6;
+  border-top: 1px solid #e5e7eb;
+  padding: 10px 16px 18px;
+
+  display: none;              /* ✅ hidden by default */
+  flex-direction: column;
+  gap: 8px;
+  z-index: 50;
+}
+
+/* show only when visible */
+.num-keypad.is-visible {
+  display: flex;
+}
+
+
+
+.num-keypad-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.num-keypad-key {
+  border: none;
+  border-radius: 12px;
+  padding: 10px 0;
+  background-color: #ffffff;
+  font-size: 18px;
+  font-weight: 500;
+  color: #111827;
+  cursor: pointer;
+}
+
+.num-keypad-key:active {
+  background-color: #e5e7eb;
+}
+
+.num-keypad-done {
+  font-size: 14px;
+}
+
+/* =========================
+   SPLASH
+========================= */
+
+.splash-screen {
+  background: #0b5f60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.splash-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.splash-logo-box {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.splash-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.splash-dot.red { background: #ef4444; }
+.splash-dot.teal { background: #14b8a6; }
+.splash-dot.yellow { background: #f59e0b; }
+.splash-dot.blue { background: #3b82f6; }
+
+.splash-brand {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: lowercase;
+}
+
+/* ===== Fix black empty space on Login/Register ===== */
+.login-screen {
+  flex: 1;
+  min-height: 100%;
+  background: #ffffff;
+}
+
+/* make the white main area stretch to the bottom */
+.login-screen .auth-main.login-main {
+  flex: 1;
+  min-height: 100%;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Home should be full-bleed (no top blank space) ===== */
+.home-screen .app-main {
+  padding-top: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* if Home is not using .app-main and still has gap, force it */
+.home-screen {
+  background: #f4f5f7;
+}
+
+*::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+* {
+  -ms-overflow-style: none;
+}
+
+/* add in global.css */
+.has-bottom-tabs {
+  position: relative;
+  height: 100%;
+}

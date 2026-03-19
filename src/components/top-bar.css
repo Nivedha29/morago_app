@@ -1,0 +1,30 @@
+.topbar {
+  background: #0b5f60; /* reference teal */
+  padding: 28px 18px 14px; /* EXACT iOS spacing */
+}
+
+.topbar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+}
+
+.topbar-back {
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.topbar-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}

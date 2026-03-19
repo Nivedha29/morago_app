@@ -1,0 +1,82 @@
+.onboarding-screen .onboarding-top{
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.onboarding-screen .status-row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.onboarding-screen .status-time{
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.onboarding-screen .status-right{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+}
+
+.onboarding-screen .status-svg{
+  width: 16px;
+  height: 16px;
+  opacity: 0.95;
+}
+
+.onboarding-screen .status-svg.battery{
+  width: 24px;
+  height: 14px;
+}
+
+.onboarding-screen .onboarding-skip{
+  align-self: flex-start;
+  background: none;
+  border: none;
+  padding: 0;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Reference dots */
+.onboarding-screen .ref-dots{
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.onboarding-screen .ref-dot{
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.35);
+}
+
+.onboarding-screen .ref-dot.active{
+  width: 18px;
+  background: rgba(255,255,255,0.95);
+}
+
+/* Fix weird tap highlights ONLY for onboarding */
+.onboarding-screen button{
+  -webkit-tap-highlight-color: transparent;
+}
+
+.onboarding-screen button:focus{
+  outline: none;
+  box-shadow: none;
+}
