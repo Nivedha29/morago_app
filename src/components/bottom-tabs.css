@@ -1,0 +1,46 @@
+/* Bottom tabs must be inside the phone, not fixed to browser */
+.tabs-ref {
+  position: absolute;            /* ✅ was fixed */
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  background: #ffffff;
+  border-top: 1px solid #eef0f0;
+  z-index: 30;
+}
+
+.tabs-ref-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 8px 0 4px;
+}
+
+.tabs-ref-btn {
+  border: none;
+  background: transparent;
+  padding: 6px 0 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.tabs-ref-label {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.tabs-ref-indicator {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0 10px;
+}
+
+.tabs-ref-indicator div {
+  width: 110px;
+  height: 4px;
+  border-radius: 999px;
+  background: #e5e7e7;
+}

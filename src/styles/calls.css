@@ -1,0 +1,83 @@
+.calls-content {
+  flex: 1;
+  padding: 16px 18px 90px;
+  background: #ffffff;
+}
+
+.calls-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.calls-tab {
+  border: none;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: #f1f3f3;
+  color: #6b7373;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.calls-tab.active {
+  background: #0b5f60;
+  color: #ffffff;
+}
+
+.calls-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.call-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid #eef0f0;
+  border-radius: 16px;
+  background: #fff;
+  padding: 12px 14px;
+}
+
+.call-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: #101414;
+}
+
+.call-topic {
+  font-size: 12px;
+  color: #8b9494;
+  margin-top: 2px;
+}
+
+.call-meta {
+  font-size: 12px;
+  color: #6b7373;
+  margin-top: 6px;
+}
+
+.call-date {
+  font-size: 12px;
+  color: #8b9494;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+
+.call-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.call-avatar-img {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  object-fit: cover;
+  background: #f3f4f6;
+  flex: 0 0 auto;
+}
