@@ -1,66 +1,110 @@
-import "./index.css";
-import { Routes, Route } from "react-router-dom";
+import React from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
+import { useAuth } from "./auth/AuthProvider";
 
-import SplashScreen from "./components/SplashScreen.jsx";
-import LoginScreen from "./pages/login.jsx";
-import SignupScreen from "./pages/sign-up.jsx";
-import OnboardingScreen from "./pages/onboarding.jsx";
-import HomeScreen from "./pages/home.jsx";
-import TranslatorHome from "./pages/translator-home.jsx";
-import RegisterPage from "./pages/RegisterPage";
-import VerificationCodePage from "./pages/VerificationCodePage.jsx";
-import ProtectedRoute from "./components/ProtectedRoute.jsx";
-import ForgotPasswordPage from "./pages/ForgotPasswordPage.jsx";
-import ForgotPasswordVerifyPage from "./pages/ForgotPasswordVerifyPage.jsx";
-import ForgotPasswordNewPasswordPage from "./pages/ForgotPasswordNewPasswordPage.jsx";
+import AppLayout from "./components/AppLayout";
 
-/* ------------------------- APP MAIN ------------------------- */
-const App = () => {
+import Onboarding from "./pages/onboarding";
+import Login from "./pages/login";
+import Register from "./pages/register";
+
+import Home from "./pages/home";
+import Profile from "./pages/profile";
+import Dashboard from "./pages/admin/dashboard";
+
+import ChooseTopic from "./pages/chooseTopic";
+import ChooseTranslator from "./pages/chooseTranslator";
+import TranslatorCard from "./pages/translatorCard";
+import Call from "./pages/call";
+import Balance from "./pages/balance";
+import TopupSuccess from "./pages/topupSuccess";
+import Calls from "./pages/calls";
+import Contact from "./pages/contact";
+import EditProfile from "./pages/editProfile";
+import ChangePassword from "./pages/changePassword";
+import ForgotPassword from "./pages/forgot-password";
+
+export default function App() {
+  const { isAuthed } = useAuth();
+
   return (
-    <div className="app-root">
-      <div className="phone-shell">
-        <Routes>
-          <Route path="/" element={<SplashScreen />} />
-          <Route path="/onboarding" element={<OnboardingScreen />} />
-          <Route path="/login" element={<LoginScreen />} />
-          <Route path="/sign-up" element={<SignupScreen />} />
-          <Route
-            path="/home"
-            element={
-              <ProtectedRoute allowedRole="ROLE_USER">
-                <HomeScreen />
-              </ProtectedRoute>
-            }
-          />
+    <Routes>
+      <Route element={<AppLayout />}>
+        <Route path="/" element={<Navigate to="/onboarding" replace />} />
+        <Route path="/onboarding" element={<Onboarding />} />
 
-          <Route
-            path="/translator-home"
-            element={
-              <ProtectedRoute allowedRole="ROLE_TRANSLATOR">
-                <TranslatorHome />
-              </ProtectedRoute>
-            }
-          />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
 
-          <Route path="/sign-up/user" element={<RegisterPage role="user" />} />
-          <Route
-            path="/sign-up/translator"
-            element={<RegisterPage role="translator" />}
-          />
-          <Route path="/verify" element={<VerificationCodePage />} />
-          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-          <Route
-            path="/forgot-password/verify"
-            element={<ForgotPasswordVerifyPage />}
-          />
-          <Route
-            path="/forgot-password/new-password"
-            element={<ForgotPasswordNewPasswordPage />}
-          />
-        </Routes>
-      </div>
-    </div>
+        <Route
+          path="/home"
+          element={isAuthed ? <Home /> : <Navigate to="/login" replace />}
+        />
+        <Route
+          path="/profile"
+          element={isAuthed ? <Profile /> : <Navigate to="/login" replace />}
+        />
+        <Route
+          path="/change-password"
+          element={
+            isAuthed ? <ChangePassword /> : <Navigate to="/login" replace />
+          }
+        />
+
+        <Route
+          path="/edit-profile"
+          element={
+            isAuthed ? <EditProfile /> : <Navigate to="/login" replace />
+          }
+        />
+        <Route
+          path="/calls"
+          element={isAuthed ? <Calls /> : <Navigate to="/login" replace />}
+        />
+        <Route
+          path="/contact"
+          element={isAuthed ? <Contact /> : <Navigate to="/login" replace />}
+        />
+
+        <Route
+          path="/choose-topic"
+          element={
+            isAuthed ? <ChooseTopic /> : <Navigate to="/login" replace />
+          }
+        />
+        <Route
+          path="/choose-translator"
+          element={
+            isAuthed ? <ChooseTranslator /> : <Navigate to="/login" replace />
+          }
+        />
+        <Route
+          path="/translator-card"
+          element={
+            isAuthed ? <TranslatorCard /> : <Navigate to="/login" replace />
+          }
+        />
+        <Route
+          path="/call"
+          element={isAuthed ? <Call /> : <Navigate to="/login" replace />}
+        />
+
+        <Route
+          path="/balance"
+          element={isAuthed ? <Balance /> : <Navigate to="/login" replace />}
+        />
+        <Route
+          path="/topup-success"
+          element={
+            isAuthed ? <TopupSuccess /> : <Navigate to="/login" replace />
+          }
+        />
+
+        <Route path="/admin/dashboard" element={<Dashboard />} />
+
+        <Route path="*" element={<Navigate to="/onboarding" replace />} />
+      </Route>
+    </Routes>
   );
-};
-
-export default App;
+}

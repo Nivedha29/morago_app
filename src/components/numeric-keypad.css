@@ -1,0 +1,49 @@
+.keypad-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10px 14px 18px;
+  background: #eef0f0;
+  border-top: 1px solid #e5e7e7;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.keypad-key {
+  height: 58px;
+  border-radius: 14px;
+  border: 1px solid #d9dddd;
+  background: #ffffff;
+  font-size: 20px;
+  font-weight: 600;
+  color: #101414;
+  cursor: pointer;
+}
+
+.keypad-key:active {
+  transform: translateY(1px);
+}
+
+.keypad-spacer {
+  height: 58px;
+}
+
+.keypad-done-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.keypad-done {
+  border: none;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
