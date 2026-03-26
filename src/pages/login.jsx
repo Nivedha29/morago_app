@@ -2,9 +2,9 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import StatusBar from "../components/StatusBar.jsx";
 import { login } from "../services/auth";
+import "../styles/login.css";
 
-/* ------------------------- LOGIN SCREEN ------------------------- */
-const LoginScreen = () => {
+export default function LoginScreen() {
   const navigate = useNavigate();
   const [role, setRole] = useState("user");
   const [phone, setPhone] = useState("");
@@ -24,49 +24,45 @@ const LoginScreen = () => {
     if (!trimmedPhone || !trimmedPassword) {
       phoneError = "Invalid number or password";
       passwordError = "Invalid number or password";
-    } else {
-      try {
-        const data = await login({
-          phone: trimmedPhone,
-          password: trimmedPassword,
-        });
-
-        console.log("LOGIN SUCCESS DATA:", data);
-        console.log("SELECTED UI ROLE:", role);
-        console.log("BACKEND ROLES:", data.roles);
-
-        const selectedRole =
-          role === "translator" ? "ROLE_TRANSLATOR" : "ROLE_USER";
-
-        const hasSelectedRole = Array.isArray(data.roles)
-          ? data.roles.includes(selectedRole)
-          : String(data.roles).includes(selectedRole);
-
-        if (!hasSelectedRole) {
-          phoneError = "Please select the correct account type";
-          passwordError = "Please select the correct account type";
-        } else {
-          localStorage.setItem("token", data.token);
-          localStorage.setItem("currentUser", JSON.stringify(data));
-
-          if (selectedRole === "ROLE_TRANSLATOR") {
-            navigate("/translator-home");
-          } else {
-            navigate("/home");
-          }
-          return;
-        }
-      } catch (error) {
-        phoneError = error?.message || "Something went wrong";
-        passwordError = error?.message || "Something went wrong";
-      }
+      setErrors({ phone: phoneError, password: passwordError });
+      return;
     }
 
-    setErrors({ phone: phoneError, password: passwordError });
+    try {
+      const data = await login({
+        phone: trimmedPhone,
+        password: trimmedPassword,
+      });
+
+      const selectedRole =
+        role === "translator" ? "ROLE_TRANSLATOR" : "ROLE_USER";
+
+      const hasSelectedRole = Array.isArray(data.roles)
+        ? data.roles.includes(selectedRole)
+        : String(data.roles || "").includes(selectedRole);
+
+      if (!hasSelectedRole) {
+        setErrors({
+          phone: "Please select the correct account type",
+          password: "Please select the correct account type",
+        });
+        return;
+      }
+
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("currentUser", JSON.stringify(data));
+
+      navigate(selectedRole === "ROLE_TRANSLATOR" ? "/translator-home" : "/home");
+    } catch (error) {
+      const message = error?.message || "Something went wrong";
+      setErrors({ phone: message, password: message });
+    }
   };
 
   const handleKeypadClick = (digit) => {
-    if (activeField === "phone") setPhone((prev) => prev + digit);
+    if (activeField === "phone") {
+      setPhone((prev) => prev + digit);
+    }
     setErrors({ phone: "", password: "" });
   };
 
@@ -83,6 +79,7 @@ const LoginScreen = () => {
 
           <div className="role-switch">
             <button
+              type="button"
               className={
                 role === "user"
                   ? "role-pill role-pill-active"
@@ -92,7 +89,9 @@ const LoginScreen = () => {
             >
               I am a user
             </button>
+
             <button
+              type="button"
               className={
                 role === "translator"
                   ? "role-pill role-pill-active"
@@ -155,6 +154,7 @@ const LoginScreen = () => {
           )}
 
           <button
+            type="button"
             className={`btn btn-login ${!isFormValid ? "btn-disabled" : ""}`}
             onClick={handleLogin}
             disabled={!isFormValid}
@@ -163,6 +163,7 @@ const LoginScreen = () => {
           </button>
 
           <button
+            type="button"
             className="btn btn-register"
             onClick={() => navigate("/sign-up")}
           >
@@ -170,6 +171,7 @@ const LoginScreen = () => {
           </button>
 
           <button
+            type="button"
             className="link-forgot"
             onClick={() => navigate("/forgot-password")}
           >
@@ -178,12 +180,12 @@ const LoginScreen = () => {
         </div>
       </div>
 
-      {/* Custom number keypad */}
       {activeField === "phone" && (
         <div className="keyboard">
           {["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "⌫"].map(
             (key, idx) => (
               <button
+                type="button"
                 key={idx}
                 className={`key ${key === "" ? "key-empty" : ""}`}
                 onClick={() => {
@@ -194,7 +196,7 @@ const LoginScreen = () => {
               >
                 {key}
               </button>
-            ),
+            )
           )}
         </div>
       )}
@@ -206,6 +208,4 @@ const LoginScreen = () => {
       />
     </div>
   );
-};
-
-export default LoginScreen;
+}

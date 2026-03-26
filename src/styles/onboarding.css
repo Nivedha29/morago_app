@@ -1,0 +1,191 @@
+.onboarding-screen {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 100vh;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.onboarding-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.06) 0%,
+    rgba(0, 0, 0, 0.12) 24%,
+    rgba(0, 0, 0, 0.36) 58%,
+    rgba(0, 0, 0, 0.84) 100%
+  );
+  z-index: 1;
+}
+
+.onboarding-top {
+  position: relative;
+  z-index: 3;
+  padding: 12px 24px 0;
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.status-time {
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.status-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+}
+
+.status-svg {
+  width: 17px;
+  height: 17px;
+}
+
+.status-svg.battery {
+  width: 24px;
+  height: 12px;
+}
+
+.onboarding-skip {
+  margin-left: auto;
+  display: block;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 2px 0;
+}
+
+.onboarding-bottom {
+  position: relative;
+  z-index: 3;
+  margin-top: auto;
+  padding: 0 24px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.onboarding-text {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.onboarding-title {
+  margin: 0 0 8px;
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 800;
+  color: #fff;
+}
+
+.onboarding-subtitle {
+  margin: 0 auto;
+  max-width: 250px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.ref-dots {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.ref-dot {
+  width: 6px;
+  height: 6px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  padding: 0;
+  cursor: pointer;
+}
+
+.ref-dot.active {
+  width: 18px;
+  background: #fff;
+}
+
+.onboarding-buttons {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.primary-btn,
+.secondary-btn {
+  width: 100%;
+  height: 46px;
+  border: none;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary-btn {
+  background: #0b6d78;
+  color: #fff;
+}
+
+.secondary-btn {
+  background: #fff;
+  color: #111827;
+}
+
+.link-muted {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+  padding: 0;
+  line-height: 1.2;
+}
+
+.translator-link {
+  margin-top: 2px;
+}
+
+.wide {
+  width: 100%;
+}
+
+.onboarding-hitarea {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 34%;
+  border: none;
+  background: transparent;
+  z-index: 4;
+}
+
+.onboarding-hitarea.left {
+  left: 0;
+}
+
+.onboarding-hitarea.right {
+  right: 0;
+}

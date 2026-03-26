@@ -1,91 +1,30 @@
-import "./index.css";
-import { Routes, Route } from "react-router-dom";
+import React from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
 
-/* ------------------------- Admin Page ------------------------- */
+import Onboarding from "./pages/onboarding";
+import Login from "./pages/login";
+import Register from "./pages/RegisterPage";
+import ForgotPassword from "./pages/ForgotPasswordPage";
+import Home from "./pages/home";
 
-import AdminLoginPage from "./pages/admin/AdminLoginPage.jsx";
-import AdminTranslatorPage from "./pages/admin/AdminTranslatorPage.jsx";
-import AdminUserPage from "./pages/admin/AdminUserPage.jsx";
-import AdminThemesPage from "./pages/admin/AdminThemesPage.jsx";
-import AdminCategoriesPage from "./pages/admin/AdminCategoriesPage.jsx";
+export default function App() {
+  const isAuthed = !!localStorage.getItem("token");
 
-import SplashScreen from "./components/SplashScreen.jsx";
-import LoginScreen from "./pages/login.jsx";
-import SignupScreen from "./pages/sign-up.jsx";
-import OnboardingScreen from "./pages/onboarding.jsx";
-import HomeScreen from "./pages/home.jsx";
-import TranslatorHome from "./pages/translator-home.jsx";
-import RegisterPage from "./pages/RegisterPage";
-import VerificationCodePage from "./pages/VerificationCodePage.jsx";
-import ProtectedRoute from "./components/ProtectedRoute.jsx";
-import ForgotPasswordPage from "./pages/ForgotPasswordPage.jsx";
-import ForgotPasswordVerifyPage from "./pages/ForgotPasswordVerifyPage.jsx";
-import ForgotPasswordNewPasswordPage from "./pages/ForgotPasswordNewPasswordPage.jsx";
-
-/* ------------------------- APP MAIN ------------------------- */
-const App = () => {
   return (
     <Routes>
-      <Route path="/admin/login" element={<AdminLoginPage />} />
-      <Route path="/admin/translators" element={<AdminTranslatorPage />} />
-      <Route path="/admin/users" element={<AdminUserPage />} />
-      <Route path="/admin/themes" element={<AdminThemesPage />} />
-      <Route path="/admin/categories" element={<AdminCategoriesPage />} />
+      <Route path="/" element={<Navigate to="/onboarding" replace />} />
+      <Route path="/onboarding" element={<Onboarding />} />
+
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
 
       <Route
-        path="*"
-        element={
-          <div className="app-root">
-            <div className="phone-shell">
-              <Routes>
-                <Route path="/" element={<SplashScreen />} />
-                <Route path="/onboarding" element={<OnboardingScreen />} />
-                <Route path="/login" element={<LoginScreen />} />
-                <Route path="/sign-up" element={<SignupScreen />} />
-                <Route
-                  path="/home"
-                  element={
-                    <ProtectedRoute allowedRole="ROLE_USER">
-                      <HomeScreen />
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="/translator-home"
-                  element={
-                    <ProtectedRoute allowedRole="ROLE_TRANSLATOR">
-                      <TranslatorHome />
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="/sign-up/user"
-                  element={<RegisterPage role="user" />}
-                />
-                <Route
-                  path="/sign-up/translator"
-                  element={<RegisterPage role="translator" />}
-                />
-                <Route path="/verify" element={<VerificationCodePage />} />
-                <Route
-                  path="/forgot-password"
-                  element={<ForgotPasswordPage />}
-                />
-                <Route
-                  path="/forgot-password/verify"
-                  element={<ForgotPasswordVerifyPage />}
-                />
-                <Route
-                  path="/forgot-password/new-password"
-                  element={<ForgotPasswordNewPasswordPage />}
-                />
-              </Routes>
-            </div>
-          </div>
-        }
+        path="/home"
+        element={isAuthed ? <Home /> : <Navigate to="/login" replace />}
       />
+
+      <Route path="*" element={<Navigate to="/onboarding" replace />} />
     </Routes>
   );
-};
-
-export default App;
+}
